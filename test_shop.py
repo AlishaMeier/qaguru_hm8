@@ -38,6 +38,11 @@ class TestCart:
         cart.remove_product(product, 20)
         assert cart.products[product] == 2
 
+   def test_remove_products_over_quantity(self, cart, product):
+       cart.add_product(product, 6)
+       cart.remove_product(product, 10)
+       assert product not in cart.products
+
    def test_remove_all_products(self, cart, product):
         cart.add_product(product, 10)
         cart.remove_product(product, 10)
@@ -62,3 +67,4 @@ class TestCart:
        cart.add_product(product, 1500)
        with pytest.raises(ValueError):
         cart.buy()
+       assert product.quantity == 500
